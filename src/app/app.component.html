@@ -1,25 +1,35 @@
-<section class="main">
-  <app-input [itemQueVaiSerEditado]="itemParaSerEditado"> </app-input>
-  <div class="container">
-    <div class="lista">
+<main class="main">
+  <h1 class="titulo">Lista de Compras</h1>
+  <app-input [itemQueVaiSerEditado]="itemParaSerEditado"></app-input>
+  <section class="container" aria-label="Itens da lista">
+    <p-card>
       <div class="header-lista">
-        <h4 class="title-list">Lista de Compras</h4>
-        <button class="btn-header" (click)="limparLista()">
-          <small>Limpar lista</small>
-        </button>
+        <h2>Itens</h2>
+        <p-tag
+          [value]="listaDeCompra.length + (listaDeCompra.length === 1 ? ' item' : ' itens')"
+          severity="info"
+        ></p-tag>
+        <p-button
+          label="Limpar lista"
+          icon="pi pi-trash"
+          [outlined]="true"
+          severity="secondary"
+          size="small"
+          [disabled]="listaDeCompra.length === 0"
+          (onClick)="limparLista()"
+        ></p-button>
       </div>
       <div *ngIf="listaDeCompra.length !== 0; else naoTemItem">
-        <div *ngFor="let item of listaDeCompra">
-          <app-item
-            [item]="item"
-            (emitindoItemParaEditar)="editarItem($event)"
-            (emitindoIdParaDeletar)="deletarItem($event)"
-          ></app-item>
-        </div>
+        <app-item
+          *ngFor="let item of listaDeCompra"
+          [item]="item"
+          (emitindoItemParaEditar)="editarItem($event)"
+          (emitindoIdParaDeletar)="deletarItem($event)"
+        ></app-item>
       </div>
-    </div>
-  </div>
-  <ng-template #naoTemItem>
-    <small>Não tem item na lista</small>
-  </ng-template>
-</section>
+      <ng-template #naoTemItem>
+        <p class="vazia">Nenhum item na lista. Adicione o primeiro acima.</p>
+      </ng-template>
+    </p-card>
+  </section>
+</main>

@@ -7,7 +7,6 @@ import {
   SimpleChanges,
   EventEmitter,
 } from '@angular/core';
-import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { Item } from '../../interfaces/iItem';
 import { ItemEventEmitter } from './itemEmitter';
 
@@ -22,14 +21,15 @@ export class ItemComponent implements OnInit, OnChanges {
   @Output() emitindoItemParaEditar: ItemEventEmitter = new ItemEventEmitter();
   @Output() emitindoIdParaDeletar: ItemEventEmitter = new ItemEventEmitter();
 
-  faPen = faPen;
-  faTrash = faTrash;
-
   constructor() {}
 
   ngOnInit(): void {}
 
   ngOnChanges(changes: SimpleChanges): void {}
+
+  alternarComprado(): void {
+    this.item.comprado = !this.item.comprado;
+  }
 
   editarItem() {
     this.emitindoItemParaEditar.emit(this.item);

@@ -1,9 +1,22 @@
-<form class="add-item" (ngSubmit)="editando ? editarItem() : adicionarItem()">
+<form
+  class="add-item"
+  (ngSubmit)="editando ? editarItem() : adicionarItem()"
+>
+  <label class="sr-only" for="novo-item">Item da lista</label>
   <input
+    id="novo-item"
+    pInputText
     type="text"
     name="item"
+    autocomplete="off"
     placeholder="Digite o item que deseja adicionar"
     [(ngModel)]="valorItem"
+    required
   />
-  <button type="submit">{{ textoBtn }}</button>
+  <p-button
+    type="submit"
+    [label]="textoBtn"
+    [icon]="editando ? 'pi pi-check' : 'pi pi-plus'"
+    [disabled]="!valorItem?.trim()"
+  ></p-button>
 </form>
