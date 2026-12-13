@@ -1,0 +1,22 @@
+{
+  "framework": "angular",
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "dist/life-cycle/browser",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}
