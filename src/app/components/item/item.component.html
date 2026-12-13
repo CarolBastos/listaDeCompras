@@ -1,17 +1,31 @@
-<input
-  class="checkbox"
-  type="checkbox"
-  name="comprado"
-  id="comprado"
-  [checked]="item.comprado"
-/>
-<p class="description">{{ item.nome }}</p>
-<div class="d-contents" *ngIf="!item.comprado">
-  <fa-icon
-    class="delete-icon"
-    [icon]="faTrash"
-    (click)="deletarItem()"
-  ></fa-icon>
-  <fa-icon class="edit-icon" [icon]="faPen" (click)="editarItem()"></fa-icon>
+<div class="item" [class.comprado]="item.comprado">
+  <p-checkbox
+    [binary]="true"
+    [ngModel]="item.comprado"
+    (ngModelChange)="alternarComprado()"
+    [inputId]="'comprado-' + item.id"
+    [ariaLabel]="'Marcar ' + item.nome + ' como comprado'"
+  ></p-checkbox>
+  <label class="descricao" [for]="'comprado-' + item.id">
+    <span class="nome">{{ item.nome }}</span>
+    <small class="data">{{ item.data }}</small>
+  </label>
+  <div class="acoes" *ngIf="!item.comprado">
+    <p-button
+      icon="pi pi-pencil"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      [ariaLabel]="'Editar ' + item.nome"
+      (onClick)="editarItem()"
+    ></p-button>
+    <p-button
+      icon="pi pi-trash"
+      [text]="true"
+      [rounded]="true"
+      severity="danger"
+      [ariaLabel]="'Excluir ' + item.nome"
+      (onClick)="deletarItem()"
+    ></p-button>
+  </div>
 </div>
-<small class="date">{{ item.data }}</small>
