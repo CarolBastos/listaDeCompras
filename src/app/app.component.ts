@@ -3,6 +3,7 @@ import { Item } from '../app/interfaces/iItem';
 import { ListaDeCompraService } from './service/lista-de-compra.service';
 
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css'],

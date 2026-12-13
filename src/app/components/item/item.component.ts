@@ -5,13 +5,14 @@ import {
   OnInit,
   Output,
   SimpleChanges,
+  EventEmitter,
 } from '@angular/core';
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { Item } from '../../interfaces/iItem';
-import { EventEmitter } from 'stream';
 import { ItemEventEmitter } from './itemEmitter';
 
 @Component({
+  standalone: false,
   selector: 'app-item',
   templateUrl: './item.component.html',
   styleUrls: ['./item.component.css'],
