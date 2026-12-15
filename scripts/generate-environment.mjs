@@ -3,7 +3,7 @@
 // fora do git. O arquivo gerado fica no .gitignore: a chave da licença
 // PrimeUI Community pode ir no bundle compilado, mas não deve ser
 // publicada no código-fonte público.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,4 +35,5 @@ const content =
   `  primeUiLicense: ${JSON.stringify(license)},\n` +
   '};\n';
 
+mkdirSync(join(root, 'src/environments'), { recursive: true });
 writeFileSync(join(root, 'src/environments/environment.generated.ts'), content);
